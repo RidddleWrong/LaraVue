@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class TaskController extends Controller
 {
@@ -13,7 +14,7 @@ class TaskController extends Controller
     public function index()
     {
         $tasks = Task::latest()->get();
-        return view('tasks.index', compact('tasks'));
+        return Inertia::render('Tasks/Index', compact('tasks'));
     }
 
     /**
